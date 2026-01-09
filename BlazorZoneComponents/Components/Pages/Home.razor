@@ -1,0 +1,36 @@
+﻿@page "/"
+@using BootstrapBlazor.Components
+
+<PageTitle>Home</PageTitle>
+
+<h1>Hello, world!</h1>
+
+Welcome to your new app.
+
+<PdfReader EnableThumbnails="true"
+           ShowTwoPagesOneView="false" ShowDownload="true"
+           ShowToolbar="true" ShowPrint="true" ShowFileName="false"
+           ViewHeight="550px"
+           OnGetStreamAsync="@OnGetStreamAsync" />
+
+
+@* <Calendar @bind-Value="@BindValue" FirstDayOfWeek="DayOfWeek.Monday" /> *@
+
+@code{
+    private byte[]? _pdfArray;
+    private DateTime BindValue { get; set; } = DateTime.Today;
+    private static string Formatter(DateTime ts) => ts.ToString("yyyy-MM-dd");
+
+    protected override Task OnInitializedAsync()
+    {
+        //read pdf file to byte array
+        _pdfArray = System.IO.File.ReadAllBytes("wwwroot/blank.pdf");
+
+        return base.OnInitializedAsync();
+    } 
+
+    private async Task<Stream> OnGetStreamAsync()
+    {
+        return new MemoryStream(_pdfArray);
+    }
+}
